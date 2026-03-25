@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CalmCompliance - Case Studies</title>
+<meta name="description" content="See how ACS Staffing Solutions and Wycombe School transformed their compliance operations with CalmCompliance.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%231b4645'/><circle cx='16' cy='16' r='8' fill='%2371b780'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body,#root{min-height:100vh;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect}=React;
+
+const stories=[
+  {id:"acs",company:"ACS Staffing Solutions",subtitle:"Multi-site operations & compliance",steps:[
+    {type:"pain",label:"The problem",headline:"Drowning in email",headlineGreen:"and paper.",body:"Their Operations Manager was buried under a constant stream of incidents and requests arriving by email. There was no central place to manage any of it.",details:["Incidents reported by email, often days late","Compliance tracked across paper forms and spreadsheets","Three steps in the process had no clear owner","Things were landing in inboxes and dying there"],accent:"#d85a30",illustration:"chaos"},
+    {type:"pain",label:"The real cost",headline:"No audit trail.",headlineGreen:"No visibility.",body:"With no central system, every site was an island. When something went wrong, there was no way to prove what had been done, or by whom.",details:["Email chains between sites as the only record","No way to prove a check had been completed","Audit preparation took days of chasing","ISO compliance felt impossible"],accent:"#d85a30",illustration:"broken"},
+    {type:"turning",label:"The turning point",headline:"Bottlenecks mapped.",headlineGreen:"Gaps closed.",body:"Before touching any software, the team mapped exactly where things were falling through the gaps. Then they brought in CalmCompliance to close every one of them.",details:["Identified the three biggest process gaps","Prioritised incident reporting and scheduled checks","Rolled out QR codes across all sites","Loaded all policies centrally with version control"],accent:"#71b780",illustration:"connect"},
+    {type:"result",label:"The result",headline:"Audit-ready",headlineGreen:"every day.",body:"Site managers now log incidents from their phone in seconds. Scheduled checks are tracked centrally. Nothing slips through the gaps between sites.",details:["Mobile logging replaced paper forms overnight","AI-built checklists replaced manual templates","Full audit trail on every check, incident, and document","ISO compliant from day one"],accent:"#279204",illustration:"dashboard"},
+    {type:"summary",label:"Summary",headline:"From chaos to",headlineGreen:"clarity.",body:"",details:[],accent:"#1b4645",illustration:"none",before:["Paper forms for incidents","Spreadsheet tracking","Email chains between sites","No central audit trail"],after:["Mobile logging in seconds","Automated check scheduling","One system, all sites","Full audit trail on everything"],takeaway:"She went from chasing everything to opening a dashboard. Audit-ready every day."}
+  ]},
+  {id:"wycombe",company:"Wycombe School",subtitle:"Asset & preventative maintenance",steps:[
+    {type:"pain",label:"The problem",headline:"Fixing things only",headlineGreen:"when they broke.",body:"Facilities relied entirely on reactive maintenance. Issues were only discovered when something failed. There was no system for catching problems early.",details:["No planned preventative maintenance schedule","Asset records lived in disconnected spreadsheets","No service history linked to any asset","Staff had no quick way to report issues"],accent:"#d85a30",illustration:"chaos"},
+    {type:"pain",label:"The real cost",headline:"A near-miss with",headlineGreen:"Ofsted.",body:"The checks existed. The proof did not. When it came time to demonstrate compliance, there was no central record showing what had been done or when.",details:["Spreadsheets with no version history","Missed PPM intervals going unnoticed","No way to show an inspector a complete record","Reactive costs running three to five times higher than planned work"],accent:"#d85a30",illustration:"broken"},
+    {type:"turning",label:"The turning point",headline:"QR codes on every asset.",headlineGreen:"PPM on autopilot.",body:"The school placed QR codes on every asset and set up automated PPM schedules. Fire alarms, legionella, PAT testing: set once, tracked forever.",details:["QR codes placed on every asset across the site","Scan for full service history and next due date","PPM schedules automated with reminders","All policies loaded centrally with digital sign-off"],accent:"#71b780",illustration:"connect"},
+    {type:"result",label:"The result",headline:"Zero missed PPM intervals",headlineGreen:"since go-live.",body:"Every asset's full history is one scan away. Automated reminders keep every check on schedule. One dashboard shows open issues, upcoming tasks, and completed work.",details:["Proactive maintenance replaced reactive fixes","Full service history accessible by QR scan","Automated reminders eliminated missed intervals","Single dashboard view across all sites"],accent:"#279204",illustration:"dashboard"},
+    {type:"summary",label:"Summary",headline:"From reactive to",headlineGreen:"proactive.",body:"",details:[],accent:"#1b4645",illustration:"none",before:["Reactive fixes only","Spreadsheet asset records","Manual PPM tracking","No single source of truth"],after:["Proactive maintenance","Full service history on scan","Zero missed PPM intervals","Single dashboard view"],takeaway:"Zero missed PPM intervals since go-live. The bursar signed off once she saw what a failed inspection could cost."}
+  ]}
+];
+
+const modules=[
+  {name:"Documents",desc:"Version-controlled policies with approval workflows, distribution tracking, read confirmations, and scheduled reviews."},
+  {name:"Training",desc:"Create courses, assign to staff, track certifications and expiry dates. Full compliance matrix by team or site."},
+  {name:"Service Desk",desc:"Report issues and requests via app or QR code. AI triage categorises and prioritises. Automatic routing to the right person."},
+  {name:"Operations",desc:"Work orders, planned preventative maintenance, checklists, and ad-hoc tasks. Schedule once, track forever."},
+  {name:"Premises",desc:"Manage locations, assets, and asset types. QR codes on every asset for instant service history and issue reporting."},
+  {name:"Forms",desc:"Custom forms for inspections, surveys, and data collection. AI-assisted creation. Share via QR or link."},
+  {name:"Risks",desc:"Document and evaluate workplace risks. AI-assisted generation. Dynamic assessments from work orders. Reusable templates."},
+  {name:"Incidents",desc:"Report and document workplace incidents with severity, images, location, and linked assets."},
+  {name:"Contacts",desc:"Manage people, contractors, and companies. Track training, DBS, certifications, and employment details."},
+];
+
+const Illustration=({type,visible})=>{
+  const w=180,h=130;
+  const s={opacity:visible?1:0,transform:visible?"scale(1)":"scale(0.92)",transition:"all 0.5s cubic-bezier(0.4,0,0.2,1) 120ms"};
+  if(type==="chaos")return(
+    <svg width={w} height={h} viewBox="0 0 200 140" fill="none" style={s}>
+      <rect x="20" y="50" width="50" height="64" rx="6" fill="#fde8e0" stroke="#d85a30" strokeWidth="0.8" transform="rotate(-8 45 82)"/>
+      <line x1="30" y1="62" x2="60" y2="62" stroke="#d85a3044" strokeWidth="1.5"/><line x1="30" y1="70" x2="55" y2="70" stroke="#d85a3028" strokeWidth="1.5"/><line x1="30" y1="78" x2="58" y2="78" stroke="#d85a3028" strokeWidth="1.5"/>
+      <rect x="55" y="30" width="50" height="64" rx="6" fill="#fef5f2" stroke="#d85a30" strokeWidth="0.8" transform="rotate(5 80 62)"/>
+      <line x1="65" y1="44" x2="95" y2="44" stroke="#d85a3044" strokeWidth="1.5"/><line x1="65" y1="52" x2="90" y2="52" stroke="#d85a3028" strokeWidth="1.5"/>
+      <rect x="100" y="55" width="50" height="64" rx="6" fill="#fde8e0" stroke="#d85a30" strokeWidth="0.8" transform="rotate(-3 125 87)"/>
+      <line x1="110" y1="68" x2="140" y2="68" stroke="#d85a3044" strokeWidth="1.5"/>
+      <rect x="140" y="20" width="44" height="30" rx="6" fill="#fff" stroke="#d85a30" strokeWidth="0.8"/>
+      <path d="M142 22L162 38L182 22" stroke="#d85a30" strokeWidth="0.8" fill="none"/>
+      <circle cx="170" cy="70" r="10" fill="#d85a30" opacity="0.1"/><text x="170" y="75" textAnchor="middle" fontSize="14" fontWeight="700" fill="#d85a30">!</text>
+      <circle cx="30" cy="30" r="8" fill="#d85a30" opacity="0.08"/><text x="30" y="34" textAnchor="middle" fontSize="11" fontWeight="700" fill="#d85a30">!</text>
+    </svg>
+  );
+  if(type==="broken")return(
+    <svg width={w} height={h} viewBox="0 0 200 140" fill="none" style={s}>
+      <path d="M100 15L140 35L140 75Q140 110 100 125Q60 110 60 75L60 35Z" fill="#fef5f2" stroke="#d85a30" strokeWidth="0.8"/>
+      <path d="M100 40L105 58L95 68L103 85L97 100" stroke="#d85a30" strokeWidth="1.2" strokeLinecap="round" fill="none"/>
+      <g opacity="0.5"><line x1="15" y1="30" x2="30" y2="45" stroke="#d85a30" strokeWidth="1.2" strokeLinecap="round"/><line x1="30" y1="30" x2="15" y2="45" stroke="#d85a30" strokeWidth="1.2" strokeLinecap="round"/></g>
+      <g opacity="0.3"><line x1="165" y1="25" x2="180" y2="40" stroke="#d85a30" strokeWidth="1.2" strokeLinecap="round"/><line x1="180" y1="25" x2="165" y2="40" stroke="#d85a30" strokeWidth="1.2" strokeLinecap="round"/></g>
+      <circle cx="170" cy="90" r="3" fill="#d85a30" opacity="0.15"/><circle cx="20" cy="70" r="2.5" fill="#d85a30" opacity="0.15"/>
+    </svg>
+  );
+  if(type==="connect")return(
+    <svg width={w} height={h} viewBox="0 0 200 140" fill="none" style={s}>
+      <circle cx="100" cy="70" r="22" fill="#e8f5ec" stroke="#71b780" strokeWidth="1"/>
+      <circle cx="100" cy="70" r="10" fill="#71b780"/><path d="M95 70L99 74L106 66" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="38" cy="36" r="14" fill="#f0f9f2" stroke="#71b780" strokeWidth="0.8"/><rect x="30" y="31" width="16" height="11" rx="2" fill="#71b780" opacity="0.25"/>
+      <circle cx="162" cy="36" r="14" fill="#f0f9f2" stroke="#71b780" strokeWidth="0.8"/><rect x="155" y="30" width="14" height="10" rx="2" fill="none" stroke="#71b780" strokeWidth="0.7"/>
+      <circle cx="38" cy="108" r="14" fill="#f0f9f2" stroke="#71b780" strokeWidth="0.8"/><rect x="30" y="100" width="16" height="16" rx="1" fill="none" stroke="#71b780" strokeWidth="0.7"/><rect x="32" y="102" width="5" height="5" rx="0.5" fill="#71b780" opacity="0.4"/><rect x="39" y="102" width="5" height="5" rx="0.5" fill="#71b780" opacity="0.4"/><rect x="32" y="109" width="5" height="5" rx="0.5" fill="#71b780" opacity="0.4"/>
+      <circle cx="162" cy="108" r="14" fill="#f0f9f2" stroke="#71b780" strokeWidth="0.8"/><rect x="155" y="106" width="4" height="8" rx="1" fill="#71b780" opacity="0.4"/><rect x="160" y="102" width="4" height="12" rx="1" fill="#71b780" opacity="0.6"/><rect x="165" y="104" width="4" height="10" rx="1" fill="#71b780" opacity="0.35"/>
+      <line x1="52" y1="44" x2="80" y2="60" stroke="#71b780" strokeWidth="0.8" strokeDasharray="4 3" opacity="0.4"/>
+      <line x1="148" y1="44" x2="120" y2="60" stroke="#71b780" strokeWidth="0.8" strokeDasharray="4 3" opacity="0.4"/>
+      <line x1="52" y1="100" x2="80" y2="80" stroke="#71b780" strokeWidth="0.8" strokeDasharray="4 3" opacity="0.4"/>
+      <line x1="148" y1="100" x2="120" y2="80" stroke="#71b780" strokeWidth="0.8" strokeDasharray="4 3" opacity="0.4"/>
+    </svg>
+  );
+  if(type==="dashboard")return(
+    <svg width={w} height={h} viewBox="0 0 200 140" fill="none" style={s}>
+      <rect x="20" y="10" width="160" height="100" rx="10" fill="#f0f7e8" stroke="#279204" strokeWidth="0.8"/>
+      <rect x="20" y="10" width="160" height="20" rx="10" fill="#279204" opacity="0.08"/>
+      <circle cx="34" cy="20" r="2.5" fill="#279204" opacity="0.25"/><circle cx="43" cy="20" r="2.5" fill="#279204" opacity="0.25"/><circle cx="52" cy="20" r="2.5" fill="#279204" opacity="0.25"/>
+      <rect x="32" y="40" width="56" height="28" rx="6" fill="#fff" stroke="#27920422" strokeWidth="0.8"/>
+      <rect x="38" y="56" width="8" height="8" rx="2" fill="#279204" opacity="0.5"/><rect x="49" y="50" width="8" height="14" rx="2" fill="#279204" opacity="0.35"/><rect x="60" y="46" width="8" height="18" rx="2" fill="#279204" opacity="0.6"/><rect x="71" y="52" width="8" height="12" rx="2" fill="#279204" opacity="0.4"/>
+      <rect x="96" y="40" width="72" height="28" rx="6" fill="#fff" stroke="#27920422" strokeWidth="0.8"/>
+      <rect x="102" y="46" width="8" height="8" rx="2" fill="#279204" opacity="0.2"/><path d="M104 50L106 52L109 48" stroke="#279204" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/><line x1="114" y1="50" x2="158" y2="50" stroke="#27920433" strokeWidth="1.5"/>
+      <rect x="102" y="56" width="8" height="8" rx="2" fill="#279204" opacity="0.2"/><path d="M104 60L106 62L109 58" stroke="#279204" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/><line x1="114" y1="60" x2="152" y2="60" stroke="#27920433" strokeWidth="1.5"/>
+      <circle cx="50" cy="88" r="5" fill="#279204" opacity="0.15"/><path d="M47 88L49 90L53 86" stroke="#279204" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="100" cy="88" r="5" fill="#279204" opacity="0.15"/><path d="M97 88L99 90L103 86" stroke="#279204" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="150" cy="88" r="5" fill="#279204" opacity="0.15"/><path d="M147 88L149 90L153 86" stroke="#279204" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/>
+      <rect x="85" y="110" width="30" height="3" rx="1.5" fill="#279204" opacity="0.15"/><rect x="95" y="113" width="10" height="14" rx="2" fill="#279204" opacity="0.1"/><rect x="80" y="126" width="40" height="3" rx="1.5" fill="#279204" opacity="0.15"/>
+    </svg>
+  );
+  return null;
+};
+
+const ProgressDots=({total,current,accent})=>(
+  <div style={{display:"flex",gap:6,alignItems:"center"}}>
+    {Array.from({length:total}).map((_,i)=>(
+      <div key={i} style={{width:i===current?24:8,height:8,borderRadius:4,background:i===current?accent:i<current?accent+"44":"#e8e8e4",transition:"all 0.4s cubic-bezier(0.4,0,0.2,1)"}}/>
+    ))}
+  </div>
+);
+
+const DetailItem=({text,index,visible,accent})=>(
+  <div style={{display:"flex",alignItems:"flex-start",gap:12,opacity:visible?1:0,transform:visible?"translateX(0)":"translateX(-14px)",transition:`all 0.4s cubic-bezier(0.4,0,0.2,1) ${index*100+80}ms`}}>
+    <div style={{flexShrink:0,width:6,height:6,borderRadius:"50%",background:accent,marginTop:8,opacity:0.7}}/>
+    <span style={{fontSize:14,lineHeight:1.7,color:"#555",fontWeight:400}}>{text}</span>
+  </div>
+);
+
+const typeConfig={
+  pain:{bg:"#fef6f3",border:"#d85a30",pillBg:"#fde8e0"},
+  turning:{bg:"#f2faf5",border:"#71b780",pillBg:"#dff0e4"},
+  result:{bg:"#f2f8ea",border:"#279204",pillBg:"#e0f0d0"},
+  summary:{bg:"#f2f5f5",border:"#1b4645",pillBg:"#dce8e8"}
+};
+
+const btnLabels=["See what went wrong","What changed","See the results","View summary"];
+const cardBg="linear-gradient(180deg, rgba(232,242,230,0.25) 0%, rgba(255,255,255,0.6) 40%, rgba(255,255,255,1) 100%)";
+const pageBg="linear-gradient(180deg, #edf5eb 0%, #f4f7f2 30%, #fafaf8 100%)";
+
+const StoryCard=({story})=>{
+  const[step,setStep]=useState(0);
+  const[anim,setAnim]=useState(false);
+  const[vis,setVis]=useState(true);
+  const cur=story.steps[step];
+  const tc=typeConfig[cur.type];
+  const go=(dir)=>{if(anim)return;setAnim(true);setVis(false);setTimeout(()=>{setStep(s=>s+dir);setTimeout(()=>{setVis(true);setAnim(false);},80);},280);};
+  const reset=()=>{setAnim(true);setVis(false);setTimeout(()=>{setStep(0);setTimeout(()=>{setVis(true);setAnim(false);},80);},280);};
+  useEffect(()=>{setVis(true);},[]);
+  const isSummary=cur.type==="summary";
+
+  return(
+    <div style={{borderRadius:24,overflow:"hidden",background:"#fff",maxWidth:580,width:"100%",boxShadow:"0 1px 3px rgba(27,70,69,0.06), 0 8px 32px rgba(27,70,69,0.04)"}}>
+      <div style={{background:"#1b4645",padding:"22px 28px 18px",position:"relative"}}>
+        <div style={{position:"absolute",bottom:0,left:0,right:0,height:3,background:`linear-gradient(90deg, #71b780 ${((step+1)/story.steps.length)*100}%, rgba(255,255,255,0.08) ${((step+1)/story.steps.length)*100}%)`,transition:"all 0.5s ease"}}/>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
+          <div>
+            <div style={{fontSize:10,fontWeight:600,letterSpacing:1.8,textTransform:"uppercase",color:"#71b780",marginBottom:6}}>Case study</div>
+            <div style={{fontSize:18,fontWeight:600,color:"#fff",lineHeight:1.3}}>{story.company}</div>
+            <div style={{fontSize:12.5,color:"rgba(255,255,255,0.5)",marginTop:2,fontWeight:400}}>{story.subtitle}</div>
+          </div>
+          <div style={{fontSize:11,color:"rgba(255,255,255,0.35)",whiteSpace:"nowrap",marginTop:6,fontWeight:500,fontVariantNumeric:"tabular-nums"}}>{step+1} of {story.steps.length}</div>
+        </div>
+      </div>
+
+      <div style={{padding:"28px 28px 16px",background:cardBg}}>
+        <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:12,marginBottom:4}}>
+          <div style={{flex:1}}>
+            <div style={{display:"inline-flex",alignItems:"center",padding:"4px 12px",borderRadius:20,background:tc.pillBg,marginBottom:16,opacity:vis?1:0,transform:vis?"translateY(0)":"translateY(-6px)",transition:"all 0.3s ease"}}>
+              <span style={{fontSize:11,fontWeight:600,color:tc.border,letterSpacing:0.6,textTransform:"uppercase"}}>{cur.label}</span>
+            </div>
+            <div style={{marginBottom:14,opacity:vis?1:0,transform:vis?"translateY(0)":"translateY(8px)",transition:"all 0.4s cubic-bezier(0.4,0,0.2,1) 40ms"}}>
+              <span style={{fontSize:26,fontWeight:700,color:"#1b4645",lineHeight:1.25,letterSpacing:-0.3}}>{cur.headline} </span>
+              <span style={{fontSize:26,fontWeight:700,color:"#71b780",lineHeight:1.25,letterSpacing:-0.3}}>{cur.headlineGreen}</span>
+            </div>
+          </div>
+          {!isSummary&&<div style={{flexShrink:0,marginTop:8}}><Illustration type={cur.illustration} visible={vis}/></div>}
+        </div>
+
+        {cur.body&&<div style={{fontSize:14.5,lineHeight:1.75,color:"#6b6b65",fontWeight:400,marginBottom:20,maxWidth:440,opacity:vis?1:0,transform:vis?"translateY(0)":"translateY(8px)",transition:"all 0.4s cubic-bezier(0.4,0,0.2,1) 80ms"}}>{cur.body}</div>}
+
+        {cur.details.length>0&&(
+          <div style={{display:"flex",flexDirection:"column",gap:8,padding:"16px 20px",borderRadius:16,background:"rgba(255,255,255,0.7)",border:`1px solid ${tc.border}15`}}>
+            {cur.details.map((d,i)=><DetailItem key={`${step}-${i}`} text={d} index={i} visible={vis} accent={cur.accent}/>)}
+          </div>
+        )}
+
+        {isSummary&&(
+          <>
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:0,borderRadius:16,overflow:"hidden",background:"#fff",boxShadow:"0 1px 3px rgba(0,0,0,0.04)",marginBottom:16,opacity:vis?1:0,transform:vis?"translateY(0)":"translateY(10px)",transition:"all 0.4s cubic-bezier(0.4,0,0.2,1) 100ms"}}>
+              <div style={{padding:"16px 18px",borderRight:"1px solid #f0f0ec"}}>
+                <div style={{fontSize:10,fontWeight:700,letterSpacing:1.2,textTransform:"uppercase",color:"#d85a30",marginBottom:10}}>Before</div>
+                {cur.before.map((b,i)=><div key={i} style={{fontSize:13,color:"#999",lineHeight:1.6,padding:"2px 0",fontWeight:400,opacity:vis?1:0,transform:vis?"translateX(0)":"translateX(-10px)",transition:`all 0.35s ease ${i*80+200}ms`}}>{b}</div>)}
+              </div>
+              <div style={{padding:"16px 18px"}}>
+                <div style={{fontSize:10,fontWeight:700,letterSpacing:1.2,textTransform:"uppercase",color:"#279204",marginBottom:10}}>After</div>
+                {cur.after.map((a,i)=><div key={i} style={{fontSize:13,color:"#2c2c2a",lineHeight:1.6,padding:"2px 0",fontWeight:600,opacity:vis?1:0,transform:vis?"translateX(0)":"translateX(10px)",transition:`all 0.35s ease ${i*80+200}ms`}}>{a}</div>)}
+              </div>
+            </div>
+            <div style={{padding:"16px 20px",borderRadius:16,background:"#1b4645",marginBottom:16,opacity:vis?1:0,transform:vis?"translateY(0)":"translateY(8px)",transition:"all 0.4s cubic-bezier(0.4,0,0.2,1) 400ms"}}>
+              <div style={{fontSize:14,fontWeight:500,color:"#71b780",lineHeight:1.6}}>{cur.takeaway}</div>
+            </div>
+            <div style={{opacity:vis?1:0,transform:vis?"translateY(0)":"translateY(8px)",transition:"all 0.4s cubic-bezier(0.4,0,0.2,1) 500ms"}}>
+              <a href="https://calm.pipedrive.com/scheduler/wk43a3TR/calmcompliance-product-demo" target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"13px 24px",borderRadius:14,border:"none",background:"#1b4645",color:"#fff",fontSize:14,fontWeight:600,textDecoration:"none",cursor:"pointer",transition:"all 0.2s",fontFamily:"'Inter',sans-serif"}}>Get back to Jess to book a free 15-30 minute demo</a>
+            </div>
+          </>
+        )}
+      </div>
+
+      <div style={{padding:"10px 28px 22px",display:"flex",justifyContent:"space-between",alignItems:"center",background:"#fff"}}>
+        <ProgressDots total={story.steps.length} current={step} accent={cur.accent}/>
+        <div style={{display:"flex",gap:8}}>
+          {step>0&&<button onClick={()=>go(-1)} style={{padding:"8px 18px",borderRadius:12,border:"1px solid #e8e8e4",background:"#fff",color:"#888",fontSize:13,fontWeight:500,cursor:"pointer",transition:"all 0.2s",fontFamily:"'Inter',sans-serif"}}>Back</button>}
+          {step<story.steps.length-1&&<button onClick={()=>go(1)} style={{padding:"8px 22px",borderRadius:12,border:"none",background:"#1b4645",color:"#fff",fontSize:13,fontWeight:600,cursor:"pointer",display:"flex",alignItems:"center",gap:6,transition:"all 0.2s",fontFamily:"'Inter',sans-serif"}}>{btnLabels[step]||"Next"} <span style={{fontSize:15}}>→</span></button>}
+          {step===story.steps.length-1&&<button onClick={reset} style={{padding:"8px 22px",borderRadius:12,border:"none",background:"#1b4645",color:"#fff",fontSize:13,fontWeight:600,cursor:"pointer",display:"flex",alignItems:"center",gap:6,transition:"all 0.2s",fontFamily:"'Inter',sans-serif"}}>Replay <span style={{fontSize:13}}>↺</span></button>}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const AboutPage=({onBack})=>{
+  const[exp,setExp]=useState(null);
+  return(
+    <div style={{maxWidth:580,margin:"0 auto"}}>
+      <button onClick={onBack} style={{display:"flex",alignItems:"center",gap:5,padding:"6px 14px",borderRadius:10,border:"1px solid #e8e8e4",background:"#fff",color:"#999",fontSize:12,fontWeight:500,cursor:"pointer",marginBottom:20,transition:"all 0.2s",fontFamily:"'Inter',sans-serif"}}>← Back</button>
+      <div style={{borderRadius:24,overflow:"hidden",background:"#fff",boxShadow:"0 1px 3px rgba(27,70,69,0.06), 0 8px 32px rgba(27,70,69,0.04)"}}>
+        <div style={{background:"#1b4645",padding:"36px 28px 32px",position:"relative"}}>
+          <div style={{position:"absolute",bottom:0,left:0,right:0,height:3,background:"#71b780"}}/>
+          <div style={{marginBottom:20}}>
+            <span style={{fontSize:17,color:"#fff"}}><span style={{fontWeight:500}}>Calm</span><span style={{fontWeight:200}}>Compliance</span></span>
+          </div>
+          <div style={{marginBottom:10}}>
+            <span style={{fontSize:28,fontWeight:700,color:"#fff",lineHeight:1.2,letterSpacing:-0.3}}>Simple, </span>
+            <span style={{fontSize:28,fontWeight:700,color:"#71b780",lineHeight:1.2,letterSpacing:-0.3}}>Effortless </span>
+            <span style={{fontSize:28,fontWeight:700,color:"#fff",lineHeight:1.2,letterSpacing:-0.3}}>Compliance.</span>
+          </div>
+          <div style={{fontSize:14,fontWeight:400,color:"rgba(255,255,255,0.6)",lineHeight:1.65,maxWidth:440}}>All your policies, checks, risks, and facilities in one calm platform. Built for facilities managers, H&S teams, operations leaders, and compliance officers.</div>
+        </div>
+        <div style={{padding:"28px 28px 32px",background:cardBg}}>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:28}}>
+            {[
+              {title:"Statutory checks on autopilot",desc:"Fire alarms, legionella, PAT testing. Set once, tracked forever."},
+              {title:"QR code reporting",desc:"Scan, snap a photo, log it in 30 seconds. Routed automatically."},
+              {title:"Version-controlled policies",desc:"Upload once, distribute with read confirmation and e-sign."},
+              {title:"AI-powered assistance",desc:"Generate forms, checklists, risk assessments, and triage issues."},
+            ].map((h,i)=>(
+              <div key={i} style={{padding:"16px 18px",borderRadius:16,background:"rgba(255,255,255,0.8)",border:"1px solid #71b78018"}}>
+                <div style={{width:28,height:28,borderRadius:8,background:"#71b78015",display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#71b780" strokeWidth="1"/><path d="M5 7l1.5 1.5L9.5 5" stroke="#71b780" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                </div>
+                <div style={{fontSize:13,fontWeight:600,color:"#1b4645",marginBottom:4,lineHeight:1.35}}>{h.title}</div>
+                <div style={{fontSize:12,fontWeight:400,color:"#999",lineHeight:1.5}}>{h.desc}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{marginBottom:28}}>
+            <div style={{fontSize:10,fontWeight:700,letterSpacing:1.8,textTransform:"uppercase",color:"#71b780",marginBottom:12}}>13 modules, one platform</div>
+            <div style={{display:"flex",flexDirection:"column",gap:2}}>
+              {modules.map((m,i)=>(
+                <div key={i}>
+                  <button onClick={()=>setExp(exp===i?null:i)} style={{width:"100%",textAlign:"left",padding:"12px 16px",borderRadius:exp===i?"14px 14px 0 0":14,border:"none",background:exp===i?"rgba(255,255,255,0.9)":"transparent",cursor:"pointer",display:"flex",justifyContent:"space-between",alignItems:"center",transition:"all 0.2s",fontFamily:"'Inter',sans-serif"}}>
+                    <span style={{fontSize:13.5,fontWeight:500,color:"#1b4645"}}>{m.name}</span>
+                    <span style={{fontSize:18,color:"#bbb",transition:"transform 0.2s",transform:exp===i?"rotate(45deg)":"rotate(0deg)",fontWeight:300}}>+</span>
+                  </button>
+                  <div style={{maxHeight:exp===i?80:0,overflow:"hidden",transition:"max-height 0.3s ease",background:"rgba(255,255,255,0.9)",borderRadius:"0 0 14px 14px"}}>
+                    <div style={{padding:"4px 16px 14px",fontSize:12.5,fontWeight:400,color:"#888",lineHeight:1.6}}>{m.desc}</div>
+                  </div>
+                  {exp!==i&&i<modules.length-1&&<div style={{height:1,background:"#f0f0ec",margin:"0 16px"}}/>}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div style={{marginBottom:28}}>
+            <div style={{fontSize:10,fontWeight:700,letterSpacing:1.8,textTransform:"uppercase",color:"#71b780",marginBottom:12}}>Simple pricing</div>
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8}}>
+              {[
+                {tier:"Essentials",price:"£490",note:"per site / year",desc:"Single site, core modules, unlimited staff."},
+                {tier:"Complete",price:"£990",note:"per site / year",desc:"Multi-site, AI, workflows, advanced dashboards.",popular:true},
+                {tier:"Enterprise",price:"£1,990",note:"per site / year",desc:"Unlimited sites, SSO, custom integrations."},
+              ].map((p,i)=>(
+                <div key={i} style={{padding:"16px 14px",borderRadius:16,border:p.popular?"1.5px solid #71b780":"1px solid #f0f0ec",background:p.popular?"rgba(255,255,255,0.95)":"rgba(255,255,255,0.7)",position:"relative"}}>
+                  {p.popular&&<div style={{position:"absolute",top:-1,left:"50%",transform:"translateX(-50%) translateY(-50%)",background:"#71b780",color:"#fff",fontSize:8.5,fontWeight:700,letterSpacing:0.8,textTransform:"uppercase",padding:"2px 8px",borderRadius:6}}>Popular</div>}
+                  <div style={{fontSize:10.5,fontWeight:600,color:"#1b4645",textTransform:"uppercase",letterSpacing:0.5,marginBottom:6}}>{p.tier}</div>
+                  <div style={{fontSize:22,fontWeight:700,color:"#1b4645",marginBottom:2,letterSpacing:-0.5}}>{p.price}</div>
+                  <div style={{fontSize:10,color:"#bbb",fontWeight:500,marginBottom:8}}>{p.note}</div>
+                  <div style={{fontSize:11,color:"#999",fontWeight:400,lineHeight:1.45}}>{p.desc}</div>
+                </div>
+              ))}
+            </div>
+            <div style={{fontSize:11,color:"#ccc",marginTop:8,textAlign:"center"}}>All prices exclude VAT. 15-day free trial on all plans.</div>
+          </div>
+          <div style={{display:"flex",flexDirection:"column",gap:10}}>
+            <a href="https://calm.pipedrive.com/scheduler/wk43a3TR/calmcompliance-product-demo" target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"14px 24px",borderRadius:14,border:"none",background:"#1b4645",color:"#fff",fontSize:14,fontWeight:600,textDecoration:"none",cursor:"pointer",transition:"all 0.2s",fontFamily:"'Inter',sans-serif"}}>Get back to Jess to book a free 15-30 minute demo</a>
+            <a href="https://www.calmcompliance.com/" target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"13px 24px",borderRadius:14,border:"1px solid #e8e8e4",background:"#fff",color:"#1b4645",fontSize:13.5,fontWeight:500,textDecoration:"none",cursor:"pointer",transition:"all 0.2s",fontFamily:"'Inter',sans-serif"}}>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#1b4645" strokeWidth="1"/><path d="M2 7h10M7 1.5c-1.8 1.8-1.8 9.2 0 11M7 1.5c1.8 1.8 1.8 9.2 0 11" stroke="#1b4645" strokeWidth="0.8" strokeLinecap="round"/></svg>
+              Visit calmcompliance.com
+            </a>
+            <div style={{display:"flex",justifyContent:"center",gap:20,marginTop:6,flexWrap:"wrap"}}>
+              <a href="mailto:hello@calmcompliance.com" style={{fontSize:12,color:"#bbb",textDecoration:"none",fontWeight:400}}>hello@calmcompliance.com</a>
+              <a href="tel:+443330504499" style={{fontSize:12,color:"#bbb",textDecoration:"none",fontWeight:400}}>+44 333 050 4499</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+function App(){
+  const[active,setActive]=useState(null);
+  const[showAbout,setShowAbout]=useState(false);
+
+  return(
+    <div style={{padding:"24px 12px",fontFamily:"'Inter',sans-serif",minHeight:"100vh",background:pageBg}}>
+      {showAbout?(
+        <AboutPage onBack={()=>setShowAbout(false)}/>
+      ):active===null?(
+        <div style={{maxWidth:460,margin:"0 auto"}}>
+          <div style={{textAlign:"center",marginBottom:32,paddingTop:8}}>
+            <div style={{marginBottom:24}}>
+              <span style={{fontSize:16,color:"#1b4645",letterSpacing:-0.2}}><span style={{fontWeight:500}}>Calm</span><span style={{fontWeight:200}}>Compliance</span></span>
+            </div>
+            <div style={{marginBottom:10}}>
+              <span style={{fontSize:28,fontWeight:700,color:"#1b4645",lineHeight:1.2,letterSpacing:-0.5}}>Real </span>
+              <span style={{fontSize:28,fontWeight:700,color:"#71b780",lineHeight:1.2,letterSpacing:-0.5}}>Stories.</span>
+            </div>
+            <div style={{fontSize:14,color:"#999",fontWeight:400,lineHeight:1.6}}>Click a card to walk through their journey.</div>
+          </div>
+          <div style={{display:"flex",flexDirection:"column",gap:12}}>
+            {stories.map((s,i)=>(
+              <button key={s.id} onClick={()=>setActive(i)} style={{padding:"22px 24px",borderRadius:18,border:"none",background:"#fff",cursor:"pointer",textAlign:"left",transition:"all 0.25s cubic-bezier(0.4,0,0.2,1)",position:"relative",overflow:"hidden",boxShadow:"0 1px 3px rgba(27,70,69,0.05), 0 4px 16px rgba(27,70,69,0.03)",fontFamily:"'Inter',sans-serif"}}>
+                <div style={{position:"absolute",top:0,left:0,right:0,height:3,background:"#71b780"}}/>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                  <div>
+                    <div style={{fontSize:10,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",color:"#71b780",marginBottom:5}}>Case study {String(i+1).padStart(2,"0")}</div>
+                    <div style={{fontSize:17,fontWeight:600,color:"#1b4645",marginBottom:3,letterSpacing:-0.2}}>{s.company}</div>
+                    <div style={{fontSize:12.5,color:"#aaa",fontWeight:400}}>{s.subtitle}</div>
+                  </div>
+                  <div style={{width:36,height:36,borderRadius:12,background:"#f2faf5",display:"flex",alignItems:"center",justifyContent:"center",fontSize:15,color:"#71b780",flexShrink:0}}>→</div>
+                </div>
+              </button>
+            ))}
+            <div style={{height:1,background:"#e8e8e4",margin:"4px 0"}}/>
+            <button onClick={()=>setShowAbout(true)} style={{padding:"20px 24px",borderRadius:18,border:"none",background:"#fff",cursor:"pointer",textAlign:"left",transition:"all 0.25s cubic-bezier(0.4,0,0.2,1)",boxShadow:"0 1px 3px rgba(27,70,69,0.05), 0 4px 16px rgba(27,70,69,0.03)",fontFamily:"'Inter',sans-serif"}}>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                <div style={{display:"flex",alignItems:"center",gap:14}}>
+                  <div style={{width:36,height:36,borderRadius:12,background:"#1b4645",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#71b780" strokeWidth="1.2"/><line x1="8" y1="7" x2="8" y2="12" stroke="#71b780" strokeWidth="1.3" strokeLinecap="round"/><circle cx="8" cy="5" r="0.9" fill="#71b780"/></svg>
+                  </div>
+                  <div>
+                    <div style={{fontSize:15,fontWeight:600,color:"#1b4645",marginBottom:2,letterSpacing:-0.2}}>What is CalmCompliance?</div>
+                    <div style={{fontSize:12,color:"#aaa",fontWeight:400}}>Platform overview, modules, and pricing</div>
+                  </div>
+                </div>
+                <div style={{fontSize:15,color:"#71b780",flexShrink:0}}>→</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      ):(
+        <div style={{maxWidth:580,margin:"0 auto"}}>
+          <button onClick={()=>setActive(null)} style={{display:"flex",alignItems:"center",gap:5,padding:"6px 14px",borderRadius:10,border:"1px solid #e8e8e4",background:"#fff",color:"#999",fontSize:12,fontWeight:500,cursor:"pointer",marginBottom:16,transition:"all 0.2s",fontFamily:"'Inter',sans-serif"}}>← All stories</button>
+          <div style={{display:"flex",justifyContent:"center"}}>
+            <StoryCard story={stories[active]}/>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.render(<App/>,document.getElementById('root'));
+</script>
+</body>
+</html>
